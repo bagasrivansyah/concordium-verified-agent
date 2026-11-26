@@ -1,0 +1,73 @@
+{
+  "name": "Concordium Verified Agent",
+  "description": "A minimal paid agent on Concordium testnet: it serves a verified wisdom quote for 0.01 CCD per call via the x402 exact scheme (sponsored transactions, self-hosted facilitator). Every settled job is recorded on-chain with a memo transfer carrying the job id, so each job is traceable to the agent owner account.",
+  "url": "https://raw.githubusercontent.com/bagasrivansyah/concordium-verified-agent/main/agent-card.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "paid-quote",
+      "name": "Paid wisdom quote",
+      "description": "Returns a verified wisdom quote for 0.01 CCD via x402 exact scheme on Concordium testnet.",
+      "tags": [
+        "x402",
+        "quotes",
+        "micropayment"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YJY7vGJzz77VkQFFw",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:43JZTBYtNQmzy9JfG8x7TyTo5hdLhvYd4HR1x4HLyCBpfgTZkt"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:43JZTBYtNQmzy9JfG8x7TyTo5hdLhvYd4HR1x4HLyCBpfgTZkt",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "services": {
+            "repository": "https://github.com/bagasrivansyah/concordium-verified-agent",
+            "demo": "Run locally: node agent/server.mjs (see README)"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9YJY7vGJzz77VkQFFw",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Bagas Rivansyah",
+    "url": "https://github.com/bagasrivansyah/concordium-verified-agent"
+  },
+  "documentationUrl": "https://github.com/bagasrivansyah/concordium-verified-agent",
+  "registrations": [
+    {
+      "agentId": 1514,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

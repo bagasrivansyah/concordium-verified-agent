@@ -1,0 +1,9 @@
+node_modules/
+agent/jobs.jsonl
+*.log
+.env
+.env.local
+.DS_Store
+video/*.mp4
+video/*.png
+video/audio/
